@@ -21,13 +21,10 @@ The documented historical range is Alpha v1.0 through Beta 1.6.1. Beta 1.6.1
 is the highest version confirmed in this preserved collection and is included
 as .minecraft/bin/beta-1.6.1.jar.
 
-DEPENDENCIES AND MEMORY
+MEMORY SETTINGS
 
-Dependencies are kept inside .minecraft/lib instead of being presented as
-separate downloads. This protects the historical environment and avoids
-replacing required libraries with incompatible versions.
-
-Java memory can be configured in .minecraft/launch.properties:
+Java memory can be changed directly in the launcher. When the values are
+changed, the launcher saves them in .minecraft/launch.properties:
 
   xms=512
   xmx=1024

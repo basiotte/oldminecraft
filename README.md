@@ -35,9 +35,7 @@ The selected game JARs are kept in `.minecraft/bin/`. This allows multiple versi
 
 ## Protected dependencies and memory settings
 
-The launcher was modified so that its dependencies remain inside the preserved profile instead of being presented as separate downloads in the interface. The libraries are kept primarily in `.minecraft/lib/` to protect the historical environment and reduce the chance of replacing a required dependency with an incompatible version. They are not omitted; they are stored with the archive as part of the preserved installation.
-
-The launcher also allows the Java memory allocation to be configured in `.minecraft/launch.properties`:
+The Java memory allocation can be changed directly in the launcher. When the values are changed, the launcher saves them in `.minecraft/launch.properties`:
 
 ```properties
 xms=512
