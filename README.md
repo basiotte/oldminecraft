@@ -41,6 +41,9 @@ before changing it.
 
 SOURCES
 
+AnjoCaido launcher source/archive:
+https://github.com/Sinrel/AnjoCaido-Launcher
+
 https://minecraft.wiki/w/Versions_missing_from_the_launcher
 https://de.minecraft.wiki/w/Beta_1.6.1
 https://files.minecraftforge.net/net/minecraftforge/forge/index_1.5.2.html
