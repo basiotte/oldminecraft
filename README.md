@@ -39,16 +39,6 @@ The installers are interactive and show their destination before extraction. Do 
 
 For manual restoration, copy this repository’s `.minecraft` directory to the location expected by the platform, preserving hidden files and the directory structure. Do not copy only the visible files: the `launch/`, `lib/`, `bin/`, `resources/`, and configuration files are part of the preserved profile.
 
-## Login persistence
-
-The launcher reads a non-empty username from `.minecraft/launch.properties` and saves the username when **Enter Game** is selected. The relevant keys are:
-
-```properties
-lastlogin=
-lastlogin.username=
-lastlogin.password=
-```
-
 The initial archive intentionally contains empty login values. No personal username or password is included. Java and the installed profile must have permission to write `launch.properties` for future login state to persist. The launcher also retains compatibility with the older `lastlogin` format used by historical versions.
 
 ## Preservation notes
