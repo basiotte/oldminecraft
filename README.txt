@@ -5,7 +5,7 @@ self-contained installers for Windows, macOS, and Linux.
 
 The main purpose is to keep Minecraft 1.5.2 usable on old computers,
 especially legacy 32-bit PCs and older operating systems that cannot reliably
-run modern launchers or modern Java environments. It also preserves an
+run modern Java environments. It also preserves an
 important period of Minecraft history by keeping the client, resources,
 libraries, launcher, and configuration together.
 
@@ -26,9 +26,6 @@ MEMORY SETTINGS
 Java memory can be changed directly in the launcher. When the values are
 changed, the launcher saves them in .minecraft/launch.properties:
 
-  xms=512
-  xmx=1024
-
 xms is the initial JVM memory and xmx is the maximum JVM memory, in megabytes.
 Use conservative values on old 32-bit computers.
 
@@ -38,7 +35,7 @@ The profile includes Forge/FML libraries for Minecraft 1.5.2, including
 forge-1.5.2.jar, forge-optifine-1.5.2.jar, and supporting libraries in
 .minecraft/lib. The last public Forge build listed for Minecraft 1.5.2 is
 7.8.1.738. If another Forge version is installed, replace the matching
-libraries in .minecraft/lib and Forge JARs in .minecraft/bin consistently.
+libraries in .minecraft/lib consistently.
 Do not mix dependencies from different Forge/FML builds. Back up the profile
 before changing it.
 
