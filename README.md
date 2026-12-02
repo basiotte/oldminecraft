@@ -50,3 +50,24 @@ The profile is preserved as a historical software artifact. Future users may nee
 ## Project goal
 
 The goal of **OldMinecraft** is simple: keep a meaningful piece of Minecraft’s history available for the future. By preserving the complete profile instead of only a launcher or a few game binaries, this repository documents the surrounding ecosystem that made the 1.5.2 experience work. It gives future players, researchers, archivists, and developers a concrete starting point for understanding and restoring this era of the game.
+
+## Nota técnica sobre o launcher preservado
+
+O código Java deste launcher foi modificado para aceitar vários arquivos `.jar` de jogo dentro do mesmo perfil, em vez de depender de um único `minecraft.jar`. Nesta preservação, a faixa documentada vai do **Alpha v1.0** — a família histórica desse launcher começou durante o desenvolvimento do Alpha v1.0 — até a **Beta 1.6.1**, que é a última versão confirmada nesta coleção para esse launcher. A `Beta 1.6.1` está presente em `.minecraft/bin/beta-1.6.1.jar`. A própria documentação histórica registra que a mudança para uma nova geração de launcher ocorreu durante os snapshots de 1.6.1. Consulte [Versions missing from the launcher](https://minecraft.wiki/w/Versions_missing_from_the_launcher) e a página histórica da [Beta 1.6.1](https://de.minecraft.wiki/w/Beta_1.6.1).
+
+A seleção do JAR é feita pelo launcher e pelos nomes mantidos em `.minecraft/bin/`. Por isso, as dependências não aparecem como uma lista de downloads na interface: elas são mantidas no próprio perfil, na pasta `lib/`, para proteger a reprodução do ambiente histórico e evitar que bibliotecas externas sejam trocadas ou baixadas em versões incompatíveis. O objetivo é preservar o conjunto de dependências junto com o jogo, não esconder arquivos do usuário.
+
+O launcher também permite configurar quanta memória a JVM poderá utilizar. Os valores ficam em `.minecraft/launch.properties`:
+
+```properties
+xms=512
+xmx=1024
+```
+
+`xms` define a memória inicial e `xmx` define o limite máximo, em megabytes, conforme a forma como o launcher monta os argumentos da JVM. Em máquinas antigas, use valores modestos; em máquinas modernas, aumente `xmx` somente se houver memória física suficiente e se o jogo ou os mods realmente precisarem dela.
+
+### Forge Mod Loader para Minecraft 1.5.2
+
+O perfil já contém as bibliotecas do Forge/FML para Minecraft 1.5.2 usadas por esta preservação, incluindo os arquivos `forge-1.5.2.jar` e `forge-optifine-1.5.2.jar`, além das bibliotecas auxiliares em `lib/`. A última build pública listada pelo site oficial do Forge para Minecraft 1.5.2 é a **7.8.1.738**, indicada como Latest e Recommended na [página oficial de downloads do Forge 1.5.2](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.5.2.html); o conteúdo das classes Forge preservadas foi conferido contra essa build.
+
+Se você instalar outra versão do Forge, será necessário substituir de forma consistente as bibliotecas correspondentes na pasta `.minecraft/lib/` e os JARs Forge selecionados em `.minecraft/bin/`. Não misture bibliotecas de builds diferentes: Forge, FML, Minecraft, OptiFine e suas dependências precisam pertencer à mesma versão-alvo. Faça uma cópia de segurança do perfil antes da troca para manter o estado preservado deste repositório.
